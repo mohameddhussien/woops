@@ -1,0 +1,15 @@
+# Screenshots
+screenshots/
+**/screenshots/
+
+# Plan files
+*plan*
+*.plan
+*plan*.md
+*plan*.txt
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
