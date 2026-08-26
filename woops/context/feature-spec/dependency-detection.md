@@ -88,8 +88,8 @@ manifest: ManifestRef
 ## Interface (frozen)
 
 ```python
-from woops.src.dependency_detection import detect_dependencies
-from woops.src.schemas.dataset import RepositoryDependencies
+from src.dependency_detection import detect_dependencies
+from src.schemas.dataset import RepositoryDependencies
 
 deps: RepositoryDependencies = detect_dependencies(
     repo="owner/repo",                  # or local path for demo mode

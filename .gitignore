@@ -1,22 +1,31 @@
-# Screenshots
-screenshots/
-
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .venv/
-.ipynb_checkpoints/
+venv/
 
-# Plan files
-*plan*
-*.plan
-*plan*.md
-*plan*.txt
+# uv
+.uv-cache/
+uv.lock.bak
 
-# OS / Editor artifacts
-.DS_Store
-Thumbs.db
+# Environment
+.env
+.env.*
+!.env.example
+
+# Outputs (regenerable)
+woops/outputs/agent_runs/
+woops/outputs/*.png.tmp
+old-project-thinking/
+screenshots/
+**Presentation**
+
+# IDE
 .vscode/
 .idea/
+*.swp
 
-woops/context/old-project-thinking/**
+# OS
+.DS_Store
+Thumbs.db

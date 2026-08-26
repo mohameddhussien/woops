@@ -78,8 +78,8 @@ dataset and never a free-form dict the LLM could misread.
 ## Retrieval interface (frozen)
 
 ```python
-from woops.src.evidence_retrieval import build_upgrade_context
-from woops.src.schemas.upgrade_context import UpgradeContext
+from src.evidence_retrieval import build_upgrade_context
+from src.schemas.upgrade_context import UpgradeContext
 
 ctx: UpgradeContext = build_upgrade_context(
     dataset=DependencyDataset.model_validate_json(...),

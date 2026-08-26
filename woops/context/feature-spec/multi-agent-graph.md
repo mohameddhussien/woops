@@ -218,13 +218,13 @@ The graph is compiled with the typed tools bound to the nodes that need them:
 ```python
 from langgraph.graph import StateGraph, START, END
 from langchain_mcp_adapters.tools import load_mcp_tools
-from woops.src.config import get_settings
-from woops.src.agent.state import WoOpsState
-from woops.src.agent.nodes import (
+from src.config import get_settings
+from src.agent.state import WoOpsState
+from src.agent.nodes import (
     planner, brancher, sandboxer, diagnoser, fixer,
     re_checker, verifier, pr_author, reporter,
 )
-from woops.src.agent.edges import route_after_verify
+from src.agent.edges import route_after_verify
 
 async def build_graph() -> StateGraph:
     settings = get_settings()

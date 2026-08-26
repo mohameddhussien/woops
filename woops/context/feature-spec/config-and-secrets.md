@@ -160,7 +160,7 @@ WOOPS_TOKEN_BUDGET=8000
 - **Consumers raise a clear error** when a secret is required and missing:
 
   ```python
-  from woops.src.config import get_settings, MissingSecretError
+  from src.config import get_settings, MissingSecretError
 
   def use_github_mcp():
       settings = get_settings()
