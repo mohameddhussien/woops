@@ -1,6 +1,11 @@
 # Feature Spec — Risk Scoring & Grouping
 
-Phases 2–3. ✅ Implemented and frozen as `risk-scoring-v1.0`.
+Phases 2–3. ✅ Implemented and frozen as `risk-scoring-v1.0`. **Unchanged by the
+2026-08-26 architecture pivot** — the scoring formula is still the single source
+of truth in `src/risk_rules.py`; the agent (LangGraph) and the UI (Streamlit +
+Tailwind) both import from it without modification. This spec is cross-referenced
+from the new specs (`multi-agent-graph.md`, `static-context-rag.md`,
+`pr-creation.md`, `risk-dashboard.md`) but its content is frozen.
 
 ## Purpose
 
