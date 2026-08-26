@@ -36,7 +36,7 @@ to `other` via `LOG_TYPE_MAP` in `risk_rules.py`. The mapping is a scoring conce
 schema concern — it is **not** baked into `LogEntry`.
 
 ### Classification priority when ambiguous
-`security issue → breaking change → deprecation → guide → other`, and `fix → feature → other`.
+`security_issue → breaking change → deprecation → guide → other`, and `fix → feature → other`.
 `guide` is reserved for migration/upgrade guidance from docs. Distinct contextual duplicates
 (changelog fact + migration-guide instruction) are kept as separate logs intentionally.
 

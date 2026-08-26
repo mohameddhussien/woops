@@ -45,7 +45,7 @@ nbformat.write(nb, 'notebooks/01_risk_scoring.ipynb')"
 | Minor jump | +15 |
 | Patch jump | +5 |
 | Breaking change | +10 each, capped at 40 |
-| Security issue | +8 each, capped at 24 |
+| security_issue | +8 each, capped at 24 |
 | Deprecation | +6 each, capped at 18 |
 | Migration guide | +3 each, capped at 9 |
 | Other change | +1 each, capped at 10 |

@@ -36,7 +36,7 @@ when I click "Start Upgrade" I see the agent's actions live.
 
 - Package, `fromVersion` → `toVersion`, strategy badge (Major / Minor / Patch).
 - Risk Score + Group (A ≥60 High / B 30–59 Medium / C <30 Low).
-- Evidence counts: breaking changes, deprecations, security issues, migration
+- Evidence counts: breaking changes, deprecations, security_issues, migration
   guides.
 - WHY list — one line per contributing component with its points.
 - Application Impact status.

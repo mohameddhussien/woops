@@ -51,44 +51,44 @@ from src.schemas.verification import (
 )
 
 __all__ = [
+    "AIFixEntry",
+    # pr
+    "AnalysisBlock",
+    "BranchName",
+    # tool_io
+    "CoverageRunResult",
+    "DependencyChange",
     # dataset
     "DependencyDataset",
+    # upgrade_context
+    "EvidenceItem",
+    # verification
+    "FailureEvidence",
+    "GitDiffSummary",
+    "GitHubMCPCallRecord",
     "LogEntry",
     "LogSource",
     "LogType",
+    "PRPayload",
     "PackageLiteral",
     "PackageMatch",
     "PackageRecord",
-    "RepositoryBlock",
-    "RepositoryDependencies",
-    "UnknownDependency",
-    "VersionJump",
-    # pr
-    "AnalysisBlock",
-    "AIFixEntry",
-    "BranchName",
-    "DependencyChange",
-    "PRPayload",
-    "SandboxBlock",
-    # tool_io
-    "CoverageRunResult",
-    "GitHubMCPCallRecord",
-    "GitDiffSummary",
     "PlanStep",
     "PytestFailure",
     "PytestRunResult",
-    "RuffFinding",
-    "RuffRunResult",
-    "ToolRunResult",
-    "TraceEntry",
-    # upgrade_context
-    "EvidenceItem",
     "RelevantFile",
     "RelevantTest",
+    "RepositoryBlock",
+    "RepositoryDependencies",
+    "RepositoryEvidence",
+    "RuffFinding",
+    "RuffRunResult",
+    "SandboxBlock",
+    "ToolRunResult",
+    "TraceEntry",
+    "UnknownDependency",
     "UpgradeContext",
     "UpgradeSpec",
-    # verification
-    "FailureEvidence",
-    "RepositoryEvidence",
     "VerificationResult",
+    "VersionJump",
 ]

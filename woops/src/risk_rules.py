@@ -32,12 +32,14 @@ RULESET_VERSION = "risk-scoring-v1.0"
 # Evidence-type mapping
 #
 # The brief allows five scoring types:
-#   breaking_change | security issue | deprecation | guide | other
+#   breaking_change | security_issue | deprecation | guide | other
 # The current dataset additionally contains "fix" and "feature" entries.
 # We conservatively fold both into "other" (weight 1, capped at 10).
 # This mapping is itself part of the sensitivity analysis in the notebook.
 # ---------------------------------------------------------------------------
-KNOWN_TYPES = frozenset({"breaking_change", "security issue", "deprecation", "guide", "other"})
+KNOWN_TYPES = frozenset(
+    {"breaking_change", "security_issue", "deprecation", "guide", "other"}
+)
 LOG_TYPE_MAP: dict[str, str] = {
     "fix": "other",
     "feature": "other",
@@ -54,7 +56,7 @@ VERSION_JUMP_WEIGHTS: dict[str, int] = {
 
 TYPE_WEIGHTS: dict[str, int] = {
     "breaking_change": 10,
-    "security issue": 8,
+    "security_issue": 8,
     "deprecation": 6,
     "guide": 3,
     "other": 1,
@@ -63,7 +65,7 @@ TYPE_WEIGHTS: dict[str, int] = {
 # Caps per component (§7). None = uncapped.
 TYPE_CAPS: dict[str, int | None] = {
     "breaking_change": 40,
-    "security issue": 24,
+    "security_issue": 24,
     "deprecation": 18,
     "guide": 9,
     "other": 10,
@@ -81,7 +83,7 @@ GROUP_B_MIN = 30  # 30 <= score < 60   -> B (Medium)
 
 PLURAL_LABELS: dict[str, str] = {
     "breaking_change": "breaking change(es)",
-    "security issue": "security issue(s)",
+    "security_issue": "security_issue(s)",
     "deprecation": "deprecation(s)",
     "guide": "migration guide(s)",
     "other": "other change(s)",
@@ -89,7 +91,7 @@ PLURAL_LABELS: dict[str, str] = {
 
 _ATTR_FOR_TYPE: dict[str, str] = {
     "breaking_change": "breaking_change",
-    "security issue": "security_issue",
+    "security_issue": "security_issue",
     "deprecation": "deprecation",
     "guide": "guide",
     "other": "other",
@@ -179,10 +181,10 @@ class ScoreResult:
     upgrade_kind: str
     counts: ScenarioCounts
     version_risk: int
-    component_risk: dict[str, int]          # per-type capped contributions
-    total_score: int                        # clamped to [SCORE_MIN, SCORE_MAX]
-    raw_total: int                          # pre-clamp sum (== total unless clamped hit)
-    group: str                              # 'A' | 'B' | 'C'
+    component_risk: dict[str, int]  # per-type capped contributions
+    total_score: int  # clamped to [SCORE_MIN, SCORE_MAX]
+    raw_total: int  # pre-clamp sum (== total unless clamped hit)
+    group: str  # 'A' | 'B' | 'C'
     reasons: list[str]
     ruleset_version: str = RULESET_VERSION
 
@@ -190,7 +192,9 @@ class ScoreResult:
 # ---------------------------------------------------------------------------
 # Counting
 # ---------------------------------------------------------------------------
-def count_evidence(logs: list[dict[str, Any]], *, strict: bool = True) -> ScenarioCounts:
+def count_evidence(
+    logs: list[dict[str, Any]], *, strict: bool = True
+) -> ScenarioCounts:
     """Count normalized evidence types across a scenario's logs.
 
     Each log must have 'type'; missing types count as 'other' but emit a warning.
@@ -201,7 +205,7 @@ def count_evidence(logs: list[dict[str, Any]], *, strict: bool = True) -> Scenar
     for i, log in enumerate(logs):
         raw = log.get("type")
         if raw is None:
-            warnings.warn(f"log[{i}] has no 'type'; counting as 'other'")
+            warnings.warn(f"log[{i}] has no 'type'; counting as 'other'", stacklevel=2)
             raw = "other"
         try:
             t = normalize_log_type(raw, strict=strict)
@@ -227,7 +231,9 @@ def capped_component(count: int, scored_type: str) -> tuple[int, bool]:
     return contribution, False
 
 
-def score_components(upgrade_kind: str, counts: ScenarioCounts) -> tuple[int, dict[str, int], list[str]]:
+def score_components(
+    upgrade_kind: str, counts: ScenarioCounts
+) -> tuple[int, dict[str, int], list[str]]:
     """Compute version risk + per-type capped components + human-readable reasons."""
     if upgrade_kind not in VERSION_JUMP_WEIGHTS:
         raise ValueError(f"Unknown upgrade kind: {upgrade_kind!r}")
@@ -236,7 +242,13 @@ def score_components(upgrade_kind: str, counts: ScenarioCounts) -> tuple[int, di
     reasons = [f"{upgrade_kind.capitalize()} version upgrade (+{version_risk})"]
 
     components: dict[str, int] = {}
-    for scored_type in ("breaking_change", "security issue", "deprecation", "guide", "other"):
+    for scored_type in (
+        "breaking_change",
+        "security_issue",
+        "deprecation",
+        "guide",
+        "other",
+    ):
         n = counts.get(scored_type)
         value, was_capped = capped_component(n, scored_type)
         components[scored_type] = value

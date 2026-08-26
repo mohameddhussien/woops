@@ -41,7 +41,7 @@ class TestBranchName:
 
 
 class TestPRPayloadBodyValidator:
-    REQUIRED_SECTIONS = [
+    REQUIRED_SECTIONS = [  # noqa: RUF012
         "## Dependency Upgrade",
         "## Analysis",
         "## Sandbox",

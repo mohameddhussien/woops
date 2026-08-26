@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 from src.config import get_settings  # noqa: E402
 from src.evidence_retrieval import build_upgrade_context  # noqa: E402
 from src.risk_rules import score_dataset  # noqa: E402
-from src.schemas.dataset import (
+from src.schemas.dataset import (  # noqa: E402
     DependencyDataset,
 )
 
@@ -151,7 +151,6 @@ uc = build_upgrade_context(
     package=package,  # type: ignore[arg-type]
     from_version=baseline_version,
     to_version=target,
-    intended_files=["pyproject.toml"],
     token_budget=get_settings().woops_token_budget,
 )
 

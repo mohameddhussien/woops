@@ -116,7 +116,7 @@ async def run(state: WoOpsState) -> dict:
     )
 
     owner_repo = state["repo_url"].rstrip("/").removeprefix("https://github.com/")
-    owner, repo = (owner_repo.split("/", 1) + [""])[:2]
+    owner, repo = ([*owner_repo.split("/", 1), ""])[:2]
     rec = await github_mcp.call(
         "create_pull_request",
         {

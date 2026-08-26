@@ -67,7 +67,7 @@ Per package:
 Pydantic   1.10.26 → 2.13.4
 Risk Score: 82   HIGH RISK (Group A)
 
-Breaking Changes: 5 · Deprecations: 3 · Security Issues: 0 · Migration Guides: 2
+Breaking Changes: 5 · Deprecations: 3 · security_issues: 0 · Migration Guides: 2
 
 WHY:
 - Major version jump (+30)

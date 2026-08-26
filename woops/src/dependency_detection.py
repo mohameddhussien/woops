@@ -12,7 +12,7 @@ the contents in.
 from __future__ import annotations
 
 import re
-import sys
+import tomllib
 from pathlib import Path
 
 from packaging.version import InvalidVersion, Version
@@ -45,11 +45,11 @@ _MATRIX: dict[tuple[PackageLiteral, str], tuple[str, VersionJump]] = {
     ("sqlalchemy", "2.0.0"): ("2.0.52", "minor"),
     # repo-3 (Patch)
     ("pydantic", "2.13.0"): ("2.13.4", "patch"),
-    ("django", "6.0.0"): ("6.0.8", "patch"),
+    # ("django", "6.0.0"): ("6.0.8", "patch"),
     ("flask", "3.1.0"): ("3.1.3", "patch"),
     ("numpy", "2.5.0"): ("2.5.2", "patch"),
-    ("pandas", "3.0.0"): ("3.0.5", "patch"),
-    ("sqlalchemy", "2.0.0"): ("2.0.52", "patch"),
+    # ("pandas", "3.0.0"): ("3.0.5", "patch"),
+    # ("sqlalchemy", "2.0.0"): ("2.0.52", "patch"),
 }
 
 
@@ -72,10 +72,6 @@ def _parse_requirements(text: str) -> list[tuple[str, str, str | None]]:
 
 def _parse_pyproject(text: str) -> list[tuple[str, str, str | None]]:
     """Parse dependencies from pyproject.toml (PEP 621)."""
-    if sys.version_info >= (3, 11):
-        import tomllib
-    else:
-        import tomli as tomllib  # type: ignore
     data = tomllib.loads(text)
     deps = data.get("project", {}).get("dependencies", []) or []
     out: list[tuple[str, str, str | None]] = []

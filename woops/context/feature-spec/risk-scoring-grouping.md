@@ -35,7 +35,7 @@ for each score, so I can prioritize work without trusting a black box.
 |---|---|
 | Major jump | +30 · Minor +15 · Patch +5 |
 | Breaking change | +10 each, cap 40 |
-| Security issue | +8 each, cap 24 |
+| security_issue | +8 each, cap 24 |
 | Deprecation | +6 each, cap 18 |
 | Migration guide | +3 each, cap 9 |
 | Other change | +1 each, cap 10 |

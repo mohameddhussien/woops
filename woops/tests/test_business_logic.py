@@ -123,7 +123,7 @@ class TestEvidenceRetrieval:
         ds = self._make_dataset()
         logs = filter_evidence(ds, "pydantic", "1.10.26", "2.13.4")
         # 2.0.0 and 2.5.0 are in (1.10.26, 2.13.4]; 1.10.26 itself is excluded.
-        versions = sorted(l.version for l in logs)
+        versions = sorted(log.version for log in logs)
         assert "1.10.26" not in versions
         assert "2.0.0" in versions
         assert "2.5.0" in versions
@@ -133,7 +133,7 @@ class TestEvidenceRetrieval:
         logs = filter_evidence(ds, "pydantic", "1.10.26", "2.13.4")
         ordered = prioritize(logs, token_budget=10000)
         # All our logs are breaking_change so order is stable.
-        assert all(l.type == "breaking_change" for l in ordered)
+        assert all(log.type == "breaking_change" for log in ordered)
 
 
 # ── verification ──────────────────────────────────────────────────

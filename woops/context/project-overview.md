@@ -35,7 +35,7 @@ every action is a tool call against the live repo.**
 ## What WoOps answers
 
 - What changed between the current and target dependency versions?
-- Which changes are breaking? Which APIs are deprecated? Were security issues fixed?
+- Which changes are breaking? Which APIs are deprecated? Were security_issues fixed?
 - What migration instructions exist?
 - How risky is this upgrade — and **why** (explainable, per-component breakdown)?
 - What repository code may be affected?

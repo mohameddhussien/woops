@@ -55,7 +55,7 @@ dataset and never a free-form dict the LLM could misread.
    dropped or invented. `sourceUrl = ""` is preserved as the explicit "no URL"
    marker.
 
-4. **Prioritize** by type: `breaking_change > security issue > deprecation > guide >
+4. **Prioritize** by type: `breaking_change > security_issue > deprecation > guide >
    other`. `fix` / `feature` are kept as their original `LogType` (the dataset
    preserves them); they are mapped to `other` only at *scoring* time in
    `risk_rules.py`, not at retrieval time.

@@ -5,8 +5,7 @@ from __future__ import annotations
 import re
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
-from pydantic_extra_types import HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, field_validator
 
 from src.schemas.dataset import PackageLiteral
 
