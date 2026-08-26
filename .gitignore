@@ -18,3 +18,5 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+woops/context/old-project-thinking/**
